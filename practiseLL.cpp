@@ -1,55 +1,76 @@
 #include<iostream>
 using namespace std;
-
 class Node{
     public:
     int data;
     Node* next;
+
     Node(int val)
     {
         data=val;
         next=NULL;
     }
 };
-class List{
-    Node* head;
-    Node* tail;
 
-    public:
-    List()
+void push_back(Node* &head, int val)
+{
+    Node* newNode= new Node(val);
+    Node* temp=head;
+    if(head==NULL)
     {
-        head=NULL;
-        tail=NULL;
+        head=newNode;
     }
-    void push_front(int val)
-    {
-        Node* newNode= new Node(val);
-        if(head==NULL)
+    else{
+        while(temp->next!=NULL)
         {
-            head=tail=newNode;
+            temp=temp->next;
         }
-        else{
-            newNode->next=head;
-            head=newNode;
-        }
+        temp->next=newNode;
     }
-    void printLL()
+}
+
+Node* reverseLL(Node* &head)
+{
+    Node* prev=NULL;
+    Node* curr=head;
+    Node* next=NULL;
+
+    while(curr!=NULL)
     {
-        Node* tamp=head;
-        while(tamp!=NULL)
-        {
-            cout<<tamp->data<<" -> ";
-            tamp=tamp->next;
-        }
-        cout<<"NULL";
+        next=curr->next;
+        curr->next=prev;
+
+        prev=curr;
+        curr=next;
     }
-};
+    return prev;
+}
+
+void printLL(Node* head)
+{
+    Node* temp=head;
+    while(temp!=NULL)
+    {
+        cout<<temp->data;
+        if(temp->next!=NULL)
+        {
+            cout<<" -> ";
+        }
+        temp=temp->next;
+    }
+    cout<<endl;
+}
 int main()
 {
-    List ll;
-    ll.push_front(5);
-    ll.push_front(3);
-    ll.push_front(24);
-    ll.push_front(59);
-    ll.printLL();
+    Node* head=NULL;
+    int n;
+    cin>>n;
+    for(int i=0; i<n; i++)
+    {
+        int x;
+        cin>>x;
+        push_back(head,x);
+    }
+    head=reverseLL(head);
+    printLL(head);
 }
